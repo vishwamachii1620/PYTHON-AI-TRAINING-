@@ -28,11 +28,6 @@ The goal is to understand how Python communicates with AI models, sends prompts,
 ```text
 day1/
 │
-├── images/
-│   ├── groq_message_response.webp
-│   ├── groq_chat.webp
-│   └── request_api.webp
-│
 ├── .env                         # Local API key (not committed)
 ├── .gitignore
 ├── 1_groq_demo.py
