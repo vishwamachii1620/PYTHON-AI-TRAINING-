@@ -1,0 +1,454 @@
+# 🦙 Ollama on Windows – Local LLM Setup & REST API Guide
+
+Welcome to the **Ollama Local LLM Training Guide!**
+
+This guide explains how to install Ollama on Windows, download and run a Large Language Model (LLM), interact with it locally, and connect to it using the PowerShell REST API.
+
+The goal is to understand how to run AI models locally without depending on external AI APIs.
+
+---
+
+## 📌 Learning Objectives
+
+By completing this guide, you will learn:
+
+- Install Ollama on Windows.
+- Verify Ollama installation.
+- Download and run a local LLM.
+- Interact with the Llama 3.2 model.
+- Execute prompts directly from PowerShell.
+- Understand REST API communication.
+- Send JSON requests to a local LLM.
+- Receive and display AI-generated responses.
+
+---
+
+## 💻 Prerequisites
+
+| Requirement | Description |
+|---|---|
+| Operating System | Windows 10 / Windows 11 |
+| RAM | 8 GB minimum, 16 GB recommended |
+| Storage | 10 GB or more available |
+| Internet | Required for initial downloads |
+| Terminal | Windows PowerShell |
+| Model | Llama 3.2 |
+
+---
+
+## Step 1: Install Ollama on Windows
+
+1. Visit the official Ollama website:
+
+   https://ollama.com/download
+
+2. Select **Download for Windows**.
+3. Download `OllamaSetup.exe`.
+4. Run the installer.
+5. Complete the installation.
+
+Ollama runs as a background application and provides a local API for interacting with AI models.
+
+---
+
+## Step 2: Verify Ollama Installation
+
+Open **Windows PowerShell**.
+
+Run:
+
+```powershell
+ollama --version
+```
+
+Expected output:
+
+```text
+ollama version is 0.40.21
+```
+
+Check whether the Ollama server is running:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:11434"
+```
+
+Expected output:
+
+```text
+Ollama is running
+```
+
+You can also verify the server using:
+
+```powershell
+curl http://localhost:11434
+```
+
+---
+
+## Step 3: Download and Run Llama 3.2
+
+We will use the `llama3.2` model.
+
+Run:
+
+```powershell
+ollama run llama3.2
+```
+
+Ollama downloads the model automatically if it is not already installed.
+
+Once the model loads, you will see:
+
+```text
+>>>
+```
+
+Now enter a prompt:
+
+```text
+>>> Hi
+```
+
+Example response:
+
+```text
+How can I assist you today?
+```
+
+Try another prompt:
+
+```text
+>>> Explain how an API works in 3 bullet points.
+```
+
+To exit the interactive chat:
+
+```text
+>>> /bye
+```
+
+---
+
+## Step 4: Check Downloaded Models
+
+To view all locally installed models:
+
+```powershell
+ollama list
+```
+
+Example output:
+
+```text
+NAME               ID              SIZE      MODIFIED
+llama3.2:latest    a80c4f17acd5    2.0 GB    10 hours ago
+```
+
+Other useful commands:
+
+```powershell
+ollama ps
+```
+
+Shows currently loaded models.
+
+```powershell
+ollama pull llama3.2
+```
+
+Downloads a model without starting an interactive chat.
+
+```powershell
+ollama stop llama3.2
+```
+
+Stops a running model.
+
+```powershell
+ollama rm llama3.2
+```
+
+Removes a downloaded model.
+
+---
+
+## Step 5: Run a Single Prompt
+
+You can execute a prompt without entering interactive chat mode.
+
+Example:
+
+```powershell
+ollama run llama3.2 "Write a short Python function to check if a number is prime."
+```
+
+This sends the prompt directly to the model and displays its response.
+
+---
+
+## Step 6: Connect Ollama Using the REST API
+
+Ollama provides a local REST API at:
+
+```text
+http://localhost:11434
+```
+
+The chat endpoint is:
+
+```text
+POST http://localhost:11434/api/chat
+```
+
+We can communicate with the model using PowerShell's `Invoke-RestMethod`.
+
+### PowerShell REST API Code
+
+```powershell
+$body = @{
+    model = "llama3.2"
+    messages = @(
+        @{
+            role = "user"
+            content = "Give me two tips for writing clean code."
+        }
+    )
+    stream = $false
+} | ConvertTo-Json -Depth 3
+
+$response = Invoke-RestMethod `
+    -Uri "http://localhost:11434/api/chat" `
+    -Method Post `
+    -Body $body `
+    -ContentType "application/json"
+
+$response.message.content
+```
+
+### Expected Output
+
+The model generates a response containing two clean-code tips.
+
+For example:
+
+1. Use meaningful variable and function names.
+2. Keep functions small and focused on a single task.
+
+*The exact response may vary.*
+
+### Understanding the Code
+
+| Code | Explanation |
+|---|---|
+| `$body` | Stores the request data |
+| `model` | Specifies the LLM to use |
+| `messages` | Contains conversation messages |
+| `role = "user"` | Identifies the message sender |
+| `content` | Contains the user's prompt |
+| `ConvertTo-Json -Depth 3` | Converts PowerShell data into JSON |
+| `Invoke-RestMethod` | Sends the HTTP request |
+| `-Uri` | Specifies the API endpoint |
+| `-Method Post` | Sends a POST request |
+| `-Body` | Sends the JSON request body |
+| `-ContentType` | Specifies JSON format |
+| `$response.message.content` | Displays the AI-generated response |
+
+---
+
+## Step 7: Understand the REST API Workflow
+
+The communication process:
+
+```text
+PowerShell
+    |
+    v
+Create JSON Request
+    |
+    v
+Invoke-RestMethod
+    |
+    v
+Ollama REST API
+    |
+    v
+Llama 3.2 Model
+    |
+    v
+Generate AI Response
+    |
+    v
+Return JSON Response
+    |
+    v
+Display Model Output
+```
+
+---
+
+## ⚠️ Important: PowerShell vs Command Prompt
+
+Windows provides different command-line environments.
+
+| Feature | Command Prompt (CMD) | PowerShell |
+|---|---|---|
+| Prompt example | `C:\Users\VISHWA>` | `PS C:\Users\VISHWA>` |
+| `ollama` | Supported | Supported |
+| `curl` | Supported | Supported |
+| `Invoke-RestMethod` | Not supported as a CMD command | Supported |
+| `ConvertTo-Json` | Not supported as a CMD command | Supported |
+
+**Important:** The REST API example in Step 6 must be executed in PowerShell, not Command Prompt or the Ollama interactive chat.
+
+If you see:
+
+```text
+C:\Users\VISHWA>
+```
+
+you are in Command Prompt.
+
+If you see:
+
+```text
+PS C:\Users\VISHWA>
+```
+
+you are in PowerShell.
+
+If you are inside Ollama's `>>>` prompt, type `/bye` before running PowerShell commands.
+
+---
+
+## 🛠️ Troubleshooting
+
+### 1. Invoke-RestMethod is not recognized
+
+Error:
+
+```text
+'invoke-RestMethod' is not recognized as an internal or external command
+```
+
+**Reason:** You are executing the PowerShell command in Command Prompt.
+
+**Solution:**
+
+1. Open Windows Start Menu.
+2. Search for PowerShell.
+3. Open Windows PowerShell.
+4. Execute the REST API code again.
+
+### 2. Ollama is not running
+
+Error:
+
+```text
+Connection refused
+```
+
+**Solution:**
+
+Make sure the Ollama application is running.
+
+Alternatively, start the server from a separate terminal:
+
+```powershell
+ollama serve
+```
+
+### 3. Model not found
+
+Check installed models:
+
+```powershell
+ollama list
+```
+
+Download the required model:
+
+```powershell
+ollama pull llama3.2
+```
+
+### 4. Slow model responses
+
+Possible solutions:
+
+- Close unnecessary applications.
+- Free up RAM.
+- Try a smaller model.
+
+Example:
+
+```powershell
+ollama run llama3.2:1b
+```
+
+---
+
+## 📚 Important Commands Cheat Sheet
+
+| Command | Purpose |
+|---|---|
+| `ollama --version` | Check Ollama version |
+| `ollama list` | List downloaded models |
+| `ollama run llama3.2` | Start interactive chat |
+| `ollama pull llama3.2` | Download a model |
+| `ollama ps` | Check loaded models |
+| `ollama stop llama3.2` | Stop a model |
+| `ollama rm llama3.2` | Delete a model |
+| `ollama serve` | Start Ollama server |
+| `curl http://localhost:11434` | Check server availability |
+
+
+### Bonus Exercise
+
+Modify the PowerShell REST API code to ask:
+
+```text
+Explain Large Language Models in simple English with five bullet points.
+```
+
+Then display the model response.
+
+---
+
+## ✅ Installation Verification – Practical Results
+
+My Ollama installation was successfully verified on Windows.
+
+| Test | Result |
+|---|---|
+| Ollama installation | Successful |
+| Ollama version | 0.40.21 |
+| Local server | Running |
+| Llama 3.2 download | Successful |
+| Interactive chat | Successful |
+| REST API connection | Successful |
+| PowerShell JSON request | Successful |
+| AI response generation | Successful |
+
+---
+
+## 🚀 Conclusion
+
+Through this exercise, I learned how to install and configure Ollama on Windows, run a locally hosted LLM, and communicate with the model through a REST API.
+
+I also learned how PowerShell handles JSON data and HTTP POST requests using `ConvertTo-Json` and `Invoke-RestMethod`.
+
+**Next Learning Goals:**
+
+- Connect Ollama with Python.
+- Build a chatbot using Python and Ollama.
+- Understand prompt engineering.
+- Experiment with different local LLM models.
+- Build practical AI applications.
+
+---
+
+**Technology Stack:** Windows 11 | Ollama | Llama 3.2 | PowerShell | REST API | JSON
+
+**Learning Track:** Python AI Training – Local LLM Fundamentals
