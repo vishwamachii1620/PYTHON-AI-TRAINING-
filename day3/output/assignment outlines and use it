@@ -1,0 +1,143 @@
+# Day 03 – Retrieval-Augmented Generation (RAG)
+
+## 📌 Assignment Overview
+
+Day 03 focuses on understanding and implementing **Retrieval-Augmented Generation (RAG)** using Python, Large Language Models (LLMs), and document retrieval techniques.
+
+The assignment explores how LLMs can retrieve relevant information from external documents before generating answers. It also compares traditional keyword retrieval with semantic vector retrieval to understand how providing relevant context improves answer quality.
+
+## 🎯 Objectives
+
+- Understand the fundamentals of Retrieval-Augmented Generation.
+- Connect and work with an LLM.
+- Generate baseline responses without RAG.
+- Implement document chunking techniques.
+- Compare keyword-based and vector-based retrieval.
+- Generate answers using retrieved document context.
+- Evaluate the impact of different TOP_K values.
+
+## 📚 Topics Covered
+
+### 1. LLM Integration
+
+- Loading and using Qwen LLM.
+- Understanding LLM response generation.
+- Working with prompts and system instructions.
+
+### 2. Baseline Response (Without RAG)
+
+- Generate answers without external documents.
+- Understand the limitations of LLM-only responses.
+- Evaluate answer accuracy and relevance.
+
+### 3. Document Chunking Strategies
+
+**Naive Fixed-Size Chunking**
+
+- Divide documents into fixed-size text sections.
+- Understand chunk size and overlap.
+
+**Section-Aware Chunking**
+
+- Divide documents based on headings and sections.
+- Preserve document structure and context.
+
+### 4. Retrieval Techniques
+
+**Keyword-Based Retrieval**
+
+- Search documents using matching keywords.
+- Retrieve relevant policy chunks.
+
+**Vector-Based Retrieval**
+
+- Generate embeddings using Sentence Transformers.
+- Perform semantic similarity search.
+- Retrieve contextually relevant chunks.
+
+### 5. RAG Answer Generation
+
+- Combine retrieved documents with user questions.
+- Construct context-aware prompts.
+- Generate grounded answers using an LLM.
+- Compare RAG responses with baseline responses.
+
+### 6. TOP_K Experiment
+
+- Experiment with TOP_K = 1.
+- Experiment with TOP_K = 2.
+- Optionally experiment with TOP_K = 3.
+- Compare retrieval accuracy and relevance.
+
+### 7. Context Comparison
+
+- Understand the impact of additional retrieved context.
+- Compare keyword and vector retrieval results.
+- Evaluate how context affects generated answers.
+
+## 🛠️ Tools and Technologies
+
+| Technology                     | Purpose                            |
+| ------------------------------ | ---------------------------------- |
+| Python                         | Programming language               |
+| Kaggle Notebook / Google Colab | Notebook environment               |
+| Qwen LLM                       | Language model                     |
+| Hugging Face                   | Model ecosystem                    |
+| Sentence Transformers          | Text embeddings                    |
+| Vector Search                  | Semantic retrieval                 |
+| RAG                            | Context-grounded answer generation |
+
+## 💻 Assignment Implementation
+
+The notebook contains practical implementations and experiments covering:
+
+1. LLM initialization and configuration.
+2. Baseline answer generation.
+3. Loading company policy documents.
+4. Naive fixed-size chunking.
+5. Section-aware chunking.
+6. Keyword-based retrieval.
+7. Vector-based retrieval.
+8. RAG prompt construction.
+9. Answer generation using retrieved evidence.
+10. TOP_K comparison and evaluation.
+
+## 📊 Experiments Performed
+
+The assignment uses three customer-support tickets:
+
+- Duplicate billing and refund requests.
+- Identical transaction and refund queries.
+- Account locking after incorrect password attempts.
+
+The expected policy IDs are used to evaluate whether the retrieval methods find the relevant documents.
+
+The experiments compare:
+
+- Baseline LLM vs RAG.
+- Keyword retrieval vs vector retrieval.
+- TOP_K = 1 vs TOP_K = 2 vs TOP_K = 3.
+- Limited context vs additional retrieved context.
+
+## 🎓 Learning Outcomes
+
+After completing this assignment, I learned:
+
+- How Retrieval-Augmented Generation works.
+- How to connect and use an LLM.
+- How document chunking affects retrieval.
+- The difference between keyword and semantic search.
+- How embeddings support vector retrieval.
+- How to construct prompts using retrieved evidence.
+- How TOP_K influences retrieval results.
+- Why relevant external context can improve LLM responses.
+
+## 📁 Repository Files
+
+- `Day3` – kaggle notebook containing implementations, experiments, and outputs.
+
+## 🚀 Conclusion
+
+This assignment provided practical experience in building a basic Retrieval-Augmented Generation pipeline. By comparing baseline LLM responses with keyword-based and vector-based RAG approaches, I gained a better understanding of document retrieval, embeddings, context injection, and grounded answer generation.
+
+**Day 03 successfully strengthened my understanding of LLM applications and the fundamentals of RAG-based AI systems.**
