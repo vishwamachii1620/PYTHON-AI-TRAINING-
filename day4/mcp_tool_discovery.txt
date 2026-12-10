@@ -1,0 +1,36 @@
+Kaggle MCP connected!
+
+AVAILABLE TOOLS
+The user's successful run discovered Kaggle MCP tools including:
+
+Dataset tools:
+- search_datasets
+- get_dataset_info
+- get_dataset_metadata
+- list_dataset_files
+- list_dataset_tree_files
+- get_dataset_files_summary
+- get_dataset_status
+- download_dataset
+
+Competition tools:
+- search_competitions
+- get_competition
+- list_competition_data_files
+- get_competition_data_files_summary
+- get_competition_leaderboard
+- list_competition_pages
+- list_competition_topics
+- download_competition_data_files
+
+Other discovered categories:
+- Notebooks
+- Models
+- Discussions and forums
+- Hackathon write-ups
+- Benchmarks
+- User profiles
+
+Evidence scope:
+This is the captured output of successful MCP initialization and tool discovery.
+It does not claim a successful Groq tool call or completed dataset search.
